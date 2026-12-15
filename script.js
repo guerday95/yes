@@ -10,7 +10,7 @@ const clearDemoBookingButton = document.querySelector("#clear-demo-booking");
 
 const availableTimes = ["09:30", "10:00", "10:30", "11:30", "14:00", "14:30", "15:30", "16:00", "17:00", "18:00"];
 const demoBookingStorageKey = "atelier-n7-demo-booking";
-const salonWhatsAppNumber = "";
+const salonWhatsAppNumber = "33699478925";
 let demoBooking = JSON.parse(localStorage.getItem(demoBookingStorageKey) || "null");
 let selectedService = serviceOptions[0];
 let selectedDate = null;
@@ -203,4 +203,10 @@ if (demoBooking) {
   }).format(getDateFromKey(demoBooking.date));
   formMessage.textContent = `Réservation de test conservée dans ce navigateur : ${demoBooking.service}, le ${date} à ${demoBooking.time}. Aucun salon n’a reçu la demande.`;
   clearDemoBookingButton.hidden = false;
+}
+
+if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+  navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+    console.error("Impossible d’activer le mode hors ligne :", error);
+  });
 }
