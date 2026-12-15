@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta name="description" content="Réservez votre prochain rendez-vous chez Atelier N°7, coiffeur et barbier à Lyon.">
+  <title>Atelier N°7 — Coiffeur & barbier à Lyon</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Atelier N°7, accueil">
+      <span class="brand-mark">A<span>7</span></span>
+      <span class="brand-name">ATELIER <strong>N°7</strong></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#prestations">Prestations</a>
+      <a href="#salon">Le salon</a>
+      <a class="nav-cta" href="#reservation">Réserver <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> COIFFEUR · BARBIER · LYON 2</p>
+        <h1>Le style juste.<br><em>Le temps pour soi.</em></h1>
+        <p class="hero-description">Une coupe précise, un accueil sans chichi et un vrai moment pour vous. Choisissez votre créneau en quelques clics.</p>
+        <a class="button button-dark" href="#reservation">Prendre rendez-vous <span aria-hidden="true">↓</span></a>
+        <div class="hero-note">
+          <div class="avatar-stack" aria-hidden="true"><span>M</span><span>J</span><span>A</span></div>
+          <span><strong>Coupe soignée</strong> · accueil détendu</span>
+        </div>
+      </div>
+      <div class="hero-visual" role="img" aria-label="Illustration d'un fauteuil de barbier dans un salon chaleureux">
+        <div class="sun-shape"></div>
+        <div class="visual-caption"><span>01 — 03</span><span>Un savoir-faire de quartier</span></div>
+        <div class="chair">
+          <div class="chair-head"></div>
+          <div class="chair-back"></div>
+          <div class="chair-seat"></div>
+          <div class="chair-arm chair-arm-left"></div>
+          <div class="chair-arm chair-arm-right"></div>
+          <div class="chair-stem"></div>
+          <div class="chair-base"></div>
+          <div class="chair-foot"></div>
+        </div>
+        <span class="visual-stamp">DEPUIS<br><strong>2018</strong></span>
+      </div>
+    </section>
+
+    <section class="booking-section" id="reservation">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> À VOUS DE JOUER</p>
+        <h2>Votre prochain<br><em>rendez-vous.</em></h2>
+        <p>Choisissez votre prestation, puis le créneau qui vous convient.</p>
+        <div class="booking-benefits">
+          <span><span class="check">✓</span> Réservation en 1 minute</span>
+          <span><span class="check">✓</span> Annulation gratuite jusqu’à 24 h avant</span>
+          <span><span class="check">✓</span> Paiement au salon</span>
+        </div>
+      </div>
+
+      <form class="booking-card" id="booking-form">
+        <div class="booking-step" id="prestations">
+          <div class="step-heading"><span class="step-number">01</span><div><h3>Choisissez votre prestation</h3><p>Nos tarifs sont affichés sans surprise.</p></div></div>
+          <div class="service-list" role="group" aria-label="Prestations">
+            <button class="service-option is-selected" type="button" data-service="Coupe classique" data-price="28" data-duration="30 min" aria-pressed="true">
+              <span class="service-icon" aria-hidden="true">✂</span><span class="service-copy"><strong>Coupe classique</strong><small>Shampoing & coiffage · 30 min</small></span><span class="service-price">28 €</span>
+            </button>
+            <button class="service-option" type="button" data-service="Coupe & barbe" data-price="42" data-duration="50 min" aria-pressed="false">
+              <span class="service-icon" aria-hidden="true">✦</span><span class="service-copy"><strong>Coupe & barbe</strong><small>Le duo incontournable · 50 min</small></span><span class="service-price">42 €</span>
+            </button>
+            <button class="service-option" type="button" data-service="Taille de barbe" data-price="20" data-duration="25 min" aria-pressed="false">
+              <span class="service-icon" aria-hidden="true">⌁</span><span class="service-copy"><strong>Taille de barbe</strong><small>Serviette chaude incluse · 25 min</small></span><span class="service-price">20 €</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="booking-step">
+          <div class="step-heading"><span class="step-number">02</span><div><h3>Choisissez le jour et l’heure</h3><p>Les créneaux affichés sont disponibles.</p></div></div>
+          <div class="date-list" id="date-list" aria-label="Choisir une date"></div>
+          <div class="time-heading"><strong>Créneaux disponibles</strong><span id="selected-date-label"></span></div>
+          <div class="time-list" id="time-list" role="group" aria-label="Choisir un horaire"></div>
+        </div>
+
+        <div class="booking-step contact-step">
+          <div class="step-heading"><span class="step-number">03</span><div><h3>Vos coordonnées</h3><p>Pour vous confirmer le rendez-vous.</p></div></div>
+          <div class="contact-fields">
+            <label>Votre nom<input name="name" autocomplete="name" placeholder="Ex. Alex Martin" required></label>
+            <label>Votre téléphone<input name="phone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></label>
+          </div>
+        </div>
+
+        <div class="booking-submit">
+          <div class="booking-total"><span id="summary-service">Coupe classique</span><strong id="summary-price">28 €</strong></div>
+          <button class="button button-dark submit-button" type="submit">Confirmer le rendez-vous <span aria-hidden="true">↗</span></button>
+          <p class="demo-note">Démo : aucun salon n’est averti. Si WhatsApp est activé, vous vérifierez le message avant de l’envoyer.</p>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <button class="clear-demo-button" id="clear-demo-booking" type="button" hidden>Effacer la réservation de test</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="salon-section" id="salon">
+      <div class="salon-photo" role="img" aria-label="Illustration d'un intérieur de salon de coiffure">
+        <div class="mirror"></div><div class="plant"><span></span><span></span><span></span></div>
+        <span class="photo-tag">LYON · DEPUIS 2018</span>
+      </div>
+      <div class="salon-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> LE SALON</p>
+        <h2>Un bon café.<br><em>Une bonne coupe.</em></h2>
+        <p>Atelier N°7, c’est un salon de quartier où l’on prend le temps de faire les choses bien. Notre équipe vous accueille avec ou sans grande idée — on trouvera ensemble ce qui vous va.</p>
+        <div class="salon-details">
+          <div><span class="detail-icon">⌖</span><p><strong>Nous trouver</strong><br>7 rue des Archers, 69002 Lyon</p></div>
+          <div><span class="detail-icon">◷</span><p><strong>Horaires</strong><br>Mar–Sam · 9h30–19h</p></div>
+        </div>
+        <a class="text-link" href="#reservation">Réserver mon créneau <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#accueil"><span class="brand-mark">A<span>7</span></span><span class="brand-name">ATELIER <strong>N°7</strong></span></a>
+    <span>Concept fictif · informations de démonstration</span>
+    <a href="#accueil">Retour en haut ↑</a>
+  </footer>
+</body>
+</html>
