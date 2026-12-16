@@ -11,7 +11,7 @@ const whatsappButton = document.querySelector("#whatsapp-button");
 const printButton = document.querySelector("#print-button");
 const formMessage = document.querySelector("#form-message");
 
-const businessWhatsAppNumber = "";
+const businessWhatsAppNumber = "33699478925";
 const demoRates = {
   base: 18,
   perKilometer: 2.05,
