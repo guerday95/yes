@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6ef">
+  <meta name="description" content="Obtenez une estimation indicative pour un nettoyage de logement.">
+  <title>Estimation ménage — Éclat Propreté</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Éclat Propreté, accueil">
+      <span class="brand-mark" aria-hidden="true">É</span>
+      <span><strong>ÉCLAT</strong><small>PROPRETÉ</small></span>
+    </a>
+    <span class="demo-label">MAQUETTE DE DÉMONSTRATION</span>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> NETTOYAGE À DOMICILE</p>
+        <h1>Un intérieur propre,<br><em>sans prise de tête.</em></h1>
+        <p class="hero-intro">Quelques informations suffisent pour obtenir une première estimation. L’entreprise confirmera le tarif après échange.</p>
+        <div class="trust-points">
+          <span><b aria-hidden="true">✓</b> Estimation gratuite</span>
+          <span><b aria-hidden="true">✓</b> Sans engagement</span>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustration d'une maison propre et lumineuse">
+        <div class="sun"></div>
+        <div class="window"><span></span><span></span><span></span><span></span></div>
+        <div class="plant"><i></i><i></i><i></i><i></i></div>
+        <div class="sparkle sparkle-one">✦</div>
+        <div class="sparkle sparkle-two">✦</div>
+        <p>Un coup de propre,<br><strong>et on respire.</strong></p>
+      </div>
+    </section>
+
+    <section class="quote-section" id="estimation">
+      <div class="section-intro">
+        <p class="eyebrow"><span></span> VOTRE ESTIMATION</p>
+        <h2>Parlons de votre<br><em>logement.</em></h2>
+        <p>Indiquez le type de logement, sa surface et la fréquence souhaitée. Ajustez les options selon vos besoins.</p>
+        <div class="privacy-note"><span aria-hidden="true">↗</span><p><strong>Pas de formulaire compliqué.</strong><br>Votre estimation s’affiche immédiatement, sans créer de compte.</p></div>
+      </div>
+
+      <form class="quote-card" id="quote-form">
+        <div class="field-row">
+          <label for="home-type">Type de logement</label>
+          <select id="home-type" name="homeType">
+            <option value="appartement">Appartement</option>
+            <option value="maison">Maison</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="label-line">
+            <label for="surface">Surface approximative</label>
+            <span class="input-suffix">m²</span>
+          </div>
+          <input id="surface" name="surface" type="number" min="20" max="300" step="5" value="60" required>
+          <p class="field-hint">Entre 20 et 300 m²</p>
+        </div>
+
+        <fieldset class="field-row frequency-field">
+          <legend>À quelle fréquence ?</legend>
+          <div class="frequency-options">
+            <label class="frequency-option">
+              <input type="radio" name="frequency" value="ponctuel" checked>
+              <span><strong>Une fois</strong><small>Besoin ponctuel</small></span>
+            </label>
+            <label class="frequency-option">
+              <input type="radio" name="frequency" value="mensuel">
+              <span><strong>Régulier</strong><small>Chaque mois</small></span>
+            </label>
+            <label class="frequency-option">
+              <input type="radio" name="frequency" value="hebdomadaire">
+              <span><strong>Chaque semaine</strong><small>Entretien suivi</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-row extras-field">
+          <legend>Ajouter une option</legend>
+          <label class="check-option"><input type="checkbox" name="extra" value="vitres" data-label="Vitres intérieures"><span>Vitres intérieures</span><small>+ 12 €</small></label>
+          <label class="check-option"><input type="checkbox" name="extra" value="four" data-label="Nettoyage du four"><span>Nettoyage du four</span><small>+ 15 €</small></label>
+          <label class="check-option"><input type="checkbox" name="extra" value="refrigerateur" data-label="Nettoyage du réfrigérateur"><span>Nettoyage du réfrigérateur</span><small>+ 10 €</small></label>
+        </fieldset>
+
+        <div class="estimate-panel" aria-live="polite">
+          <div>
+            <span class="estimate-label">ESTIMATION INDICATIVE</span>
+            <strong class="estimate-price" id="estimate-price">—</strong>
+          </div>
+          <span class="estimate-icon" aria-hidden="true">↗</span>
+          <p id="estimate-note">Tarif final à confirmer avec le professionnel.</p>
+        </div>
+
+        <button class="submit-button" id="whatsapp-button" type="submit">
+          Demander ce devis sur WhatsApp <span aria-hidden="true">↗</span>
+        </button>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <p class="demo-disclaimer">Démo : tarifs d’exemple, à adapter selon l’entreprise. Aucun devis n’est envoyé automatiquement.</p>
+      </form>
+    </section>
+
+    <section class="how-section">
+      <p class="eyebrow"><span></span> SIMPLE COMME BONJOUR</p>
+      <h2>Trois étapes, <em>c’est tout.</em></h2>
+      <div class="steps">
+        <article><span>01</span><h3>Vous décrivez</h3><p>Logement, surface et options : juste l’essentiel.</p></article>
+        <article><span>02</span><h3>Vous estimez</h3><p>Une fourchette indicative s’affiche tout de suite.</p></article>
+        <article><span>03</span><h3>Vous échangez</h3><p>Vous pouvez envoyer le récapitulatif à l’entreprise.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>ÉCLAT PROPRETÉ · MARQUE FICTIVE POUR LA DÉMO</span>
+    <a href="#accueil">Retour en haut ↑</a>
+  </footer>
+</body>
+</html>

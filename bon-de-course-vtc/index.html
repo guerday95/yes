@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="description" content="Maquette de bon de course VTC : trajet, tarif indicatif et réservation WhatsApp.">
+  <title>Bon de course VTC — Ligne Privée</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Ligne Privée, accueil">
+      <span class="brand-mark" aria-hidden="true">LP</span>
+      <span><strong>LIGNE</strong><small>PRIVÉE</small></span>
+    </a>
+    <span class="demo-label">BON DE COURSE · VTC</span>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> TRANSPORT SUR MESURE</p>
+        <h1>Votre trajet,<br><em>en toute sérénité.</em></h1>
+        <p class="hero-intro">Préparez votre course en quelques informations. Le tarif affiché vous donne une estimation avant confirmation par le chauffeur.</p>
+        <div class="trust-points">
+          <span><b aria-hidden="true">✓</b> Estimation immédiate</span>
+          <span><b aria-hidden="true">✓</b> Réservation simple</span>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustration élégante d'une voiture privée">
+        <div class="sun"></div>
+        <div class="road"></div>
+        <div class="car">
+          <div class="car-window"></div>
+          <div class="car-body"></div>
+          <div class="wheel wheel-left"></div>
+          <div class="wheel wheel-right"></div>
+        </div>
+        <p>La route vous attend.<br><strong>On s’occupe du reste.</strong></p>
+      </div>
+    </section>
+
+    <section class="quote-section" id="course">
+      <div class="section-intro">
+        <p class="eyebrow"><span></span> BON DE COURSE</p>
+        <h2>Préparez votre<br><em>trajet.</em></h2>
+        <p>Indiquez les lieux, l’horaire et les options. Le récapitulatif peut ensuite être envoyé au chauffeur.</p>
+        <div class="privacy-note">
+          <span aria-hidden="true">↗</span>
+          <p><strong>Sans engagement.</strong><br>La disponibilité est confirmée avant la prise en charge.</p>
+        </div>
+      </div>
+
+      <form class="quote-card" id="ride-form">
+        <div class="field-grid">
+          <div class="field-row">
+            <label for="pickup">Lieu de prise en charge</label>
+            <input id="pickup" name="pickup" type="text" placeholder="Adresse, gare ou hôtel" required>
+          </div>
+          <div class="field-row">
+            <label for="destination">Destination</label>
+            <input id="destination" name="destination" type="text" placeholder="Adresse ou ville" required>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field-row">
+            <label for="ride-date">Date</label>
+            <input id="ride-date" name="rideDate" type="date" required>
+          </div>
+          <div class="field-row">
+            <label for="ride-time">Heure</label>
+            <input id="ride-time" name="rideTime" type="time" required>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field-row">
+            <label for="passengers">Passagers</label>
+            <select id="passengers" name="passengers">
+              <option value="1">1 passager</option>
+              <option value="2">2 passagers</option>
+              <option value="3">3 passagers</option>
+              <option value="4">4 passagers</option>
+              <option value="5">5 passagers</option>
+              <option value="6">6 passagers</option>
+              <option value="7">7 passagers</option>
+              <option value="8">8 passagers</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="label-line">
+              <label for="distance">Distance approximative</label>
+              <span class="input-suffix">km</span>
+            </div>
+            <input id="distance" name="distance" type="number" min="1" max="500" step="1" value="20" required>
+          </div>
+        </div>
+
+        <fieldset class="field-row vehicle-field">
+          <legend>Type de véhicule</legend>
+          <div class="vehicle-options">
+            <label class="vehicle-option">
+              <input type="radio" name="vehicle" value="berline" checked>
+              <span><strong>Berline</strong><small>Jusqu’à 4 pers.</small></span>
+            </label>
+            <label class="vehicle-option">
+              <input type="radio" name="vehicle" value="van">
+              <span><strong>Van privé</strong><small>Jusqu’à 8 pers.</small></span>
+            </label>
+            <label class="vehicle-option">
+              <input type="radio" name="vehicle" value="premium">
+              <span><strong>Premium</strong><small>Confort supérieur</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-row extras-field">
+          <legend>Options</legend>
+          <label class="check-option"><input type="checkbox" name="extra" value="attente" data-label="Attente sur place"><span>Attente sur place</span><small>+ 12 €</small></label>
+          <label class="check-option"><input type="checkbox" name="extra" value="bagages" data-label="Bagages volumineux"><span>Bagages volumineux</span><small>+ 8 €</small></label>
+          <label class="check-option"><input type="checkbox" name="extra" value="aeroport" data-label="Accueil en aéroport"><span>Accueil en aéroport / gare</span><small>+ 15 €</small></label>
+        </fieldset>
+
+        <div class="estimate-panel" aria-live="polite">
+          <div>
+            <span class="estimate-label">ESTIMATION DE COURSE</span>
+            <strong class="estimate-price" id="estimate-price">—</strong>
+          </div>
+          <span class="estimate-icon" aria-hidden="true">↗</span>
+          <p id="estimate-note">Prix indicatif à confirmer selon le trajet réel.</p>
+        </div>
+
+        <div class="action-row">
+          <button class="submit-button" id="whatsapp-button" type="submit">Envoyer la demande <span aria-hidden="true">↗</span></button>
+          <button class="print-button" id="print-button" type="button" aria-label="Imprimer le bon de course">Imprimer</button>
+        </div>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <p class="demo-disclaimer">Maquette de démonstration : tarifs fictifs. Configurez le numéro WhatsApp avant utilisation.</p>
+      </form>
+    </section>
+
+    <section class="how-section">
+      <p class="eyebrow"><span></span> COURSE TOUTES DISTANCES</p>
+      <h2>Un service, <em>trois étapes.</em></h2>
+      <div class="steps">
+        <article><span>01</span><h3>Vous réservez</h3><p>Lieu, destination, date et horaires : tout est récapitulé.</p></article>
+        <article><span>02</span><h3>Vous recevez le tarif</h3><p>Une estimation apparaît immédiatement selon les options.</p></article>
+        <article><span>03</span><h3>Vous confirmez</h3><p>Le conducteur vérifie la disponibilité avant la prise en charge.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>LIGNE PRIVÉE · MARQUE FICTIVE POUR LA DÉMO</span>
+    <a href="#accueil">Retour en haut ↑</a>
+  </footer>
+</body>
+</html>
